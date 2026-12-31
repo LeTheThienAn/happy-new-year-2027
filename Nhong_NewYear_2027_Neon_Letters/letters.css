@@ -1,0 +1,48 @@
+body[data-scene=letter] main:has(.postcard){padding:clamp(32px,5vh,64px) 16px}
+body[data-scene=letter] #veil{filter:blur(17px);transform:scale(1.1)}
+.postcard{--gold:#c19856;position:relative;isolation:isolate;width:min(100%,794px);margin:auto;background:var(--tint);color:#26223a;box-shadow:0 25px 90px #02011799,0 0 0 1px #ffe7ae88;border-radius:22px;overflow:hidden;animation:unfold .6s ease-out}
+@keyframes unfold{from{opacity:0;transform:perspective(1200px) rotateX(-8deg) translateY(25px);transform-origin:top}}
+.painting{position:relative;aspect-ratio:2.34;overflow:hidden;container-type:inline-size}
+.painting img{width:100%;height:100%;object-fit:cover;object-position:50% 49%;display:block}
+.painting:before,.painting:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 33% 100% at 50% 50%,#070524a6,transparent),linear-gradient(transparent 68%,#0a052354)}
+.painting:after{inset:12px 12px 0;background:none;border:1px solid #ffe2a686;border-bottom:0;border-radius:13px 13px 0 0}
+.dedication{position:absolute;top:48%;left:50%;translate:-50% -50%;color:#fff9e8;text-shadow:0 2px 12px #0a041e90;width:42%}
+.dateline{display:flex;justify-content:center;align-items:center;gap:1em;font:600 clamp(10px,1.65cqw,14px) Montserrat;letter-spacing:.32em;text-transform:uppercase;color:#ffe3a8}
+.dateline:before,.dateline:after,.filigree:before,.filigree:after{content:"";width:5cqw;height:1px;background:currentColor;opacity:.68}
+.dedication h2{color:inherit;font:400 12cqw/1.3 Vibes,cursive;margin:1.1cqw auto 0;white-space:nowrap;outline:none}
+.pc0 h2,.pc2 h2{font-size:8.3cqw}
+.petname{font:italic 2.4cqw/1.3 "Playfair Display",serif;letter-spacing:.02em;color:#fff4df;text-wrap:balance}
+.pc2 .painting:before{background:radial-gradient(ellipse at center,#fff7dfbb,transparent 65%)}
+.pc2 .dedication,.pc2 .dateline{color:#80344e;text-shadow:0 2px 6px white}
+.pc2 .painting:after{border-color:#b2844f99}
+.pc1 .dedication{left:46%}.pc3 .dedication{left:45%}.pc5 .dedication{left:48%}
+.sheet{position:relative;margin:0 12px 12px;border:1px solid #bb955a80;border-top:none;border-radius:0 0 13px 13px;text-align:left;padding:52px clamp(26px,7.6vw,76px) 20px;background:linear-gradient(112deg,#ffffff7a,#fff5)}
+.sheet:before{content:"";position:absolute;left:-14px;right:-14px;top:-1px;height:2px;background:linear-gradient(90deg,#bb8634,#ffedb6,#b58640)}
+.seal{position:absolute;top:0;left:50%;transform:translate(-50%,-50%) rotate(-8deg);width:68px;aspect-ratio:1;border-radius:49% 44% 48% 46%;background:linear-gradient(140deg,#ffffff30,transparent 48%,#0005),var(--ink);color:#ffe3a1;box-shadow:0 4px 10px #29150644,inset 1px 2px 4px #fff5,inset -2px -2px 3px #0006;display:grid;place-items:center}
+.seal:after{content:"";position:absolute;inset:6px;border:1px solid #ffe4a7c9;border-radius:50%;box-shadow:inset 1px 1px 4px #08011599}
+.seal svg{width:51%;height:51%;filter:drop-shadow(0 1px 1px #0008)}
+.sheet blockquote{color:var(--ink);text-wrap:balance;text-align:center;margin:0 auto;max-width:32em;font:italic 23px/1.5 "Playfair Display",serif}
+.filigree{display:flex;align-items:center;justify-content:center;gap:12px;color:#af803a;margin:12px auto 17px;font-size:21px}
+.filigree:before,.filigree:after{width:72px}
+.prose{font:400 17px/1.85 Montserrat,sans-serif}
+.prose p{margin:0 0 1em}
+.autograph{text-align:right;color:var(--ink);font:400 34px/1.5 Vibes,cursive;margin:25px 0}
+.extras, .sheet footer{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;color:var(--ink)}
+.extras{border-top:1px solid #b8935c55;padding-top:25px}
+.extras button{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--ink);font-size:15px;font-weight:600;border-radius:30px;padding:10px 20px;min-height:48px}
+.extras .primary{background:var(--ink);color:white}
+.sheet footer{font-size:14px}.sheet footer button{padding:10px 6px}.sheet footer span{color:#b48a4b}
+.sheet #result{color:var(--ink);text-align:center;line-height:1.7}
+.postcard button:focus-visible{outline-color:var(--ink)}
+@media(max-width:1100px){body[data-scene=letter] main:has(.postcard){padding-top:80px}body[data-scene=letter] header{position:absolute}}
+@media(max-width:700px){
+body[data-scene=letter] main:has(.postcard){padding:70px 10px 25px}
+.postcard{border-radius:16px}.painting{aspect-ratio:16/9}.painting:after{inset:7px 7px 0}.sheet{margin:0 7px 7px;padding:36px 18px 14px}
+.seal{width:50px}.seal:after{inset:4px}.petname{font-size:clamp(12px,3.25cqw,17px)}
+.dedication h2{font-size:14cqw}.pc0 h2,.pc2 h2{font-size:8.9cqw}
+.sheet blockquote{font-size:19px}.filigree{margin:8px auto 11px}.prose{font-size:16px;line-height:1.75}.autograph{font-size:28px}.extras button{width:100%;padding:10px 5px}.sheet footer{font-size:13px;gap:3px}
+}
+.pc0 .dedication{left:42%;top:45%}
+.pc3 .painting{aspect-ratio:16/9}
+.pc5 #result .blocks{font:18px/1.12 Montserrat;letter-spacing:0;display:block}
+.pc5 #result b{margin-top:12px}
