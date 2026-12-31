@@ -1,0 +1,16 @@
+@media (prefers-reduced-motion:no-preference){
+canvas.fx{position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none}
+.flash{position:fixed;inset:0;z-index:19;pointer-events:none;background:radial-gradient(circle,#fff6c8cc,#ff5fa255 35%,transparent 70%);animation:flash .9s ease-out forwards}
+@keyframes flash{from{opacity:1;scale:.3}to{opacity:0;scale:1.8}}
+body::after{content:"";position:fixed;inset:-20%;pointer-events:none;z-index:1;mix-blend-mode:screen;background:radial-gradient(circle at 20% 25%,#ff3d9a30,transparent 30%),radial-gradient(circle at 80% 30%,#29d3ff30,transparent 30%),radial-gradient(circle at 50% 85%,#9b5cff38,transparent 35%);animation:aurora 9s ease-in-out infinite alternate}
+body[data-scene=letter]::after{opacity:.35}
+@keyframes aurora{to{translate:6% -5%;scale:1.12;filter:hue-rotate(60deg)}}
+section h1,section h2,.year{animation:neon 2.4s ease-in-out infinite alternate}
+@keyframes neon{from{text-shadow:0 0 6px #ffd76a88}to{text-shadow:0 0 12px #fff,0 0 30px #ff5fa2,0 0 55px #9b5cff}}
+.cta{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{scale:1.07;box-shadow:0 0 18px #ffd76a,0 0 45px #ff5fa2}}
+.env{transition:translate .25s,scale .25s,filter .25s}
+.env:hover,.env:focus-visible{translate:0 -10px;scale:1.08;filter:brightness(1.18) drop-shadow(0 0 16px #ffd76a)}
+.postcard,.paper{animation:reveal .8s cubic-bezier(.2,1.4,.4,1) backwards}
+@keyframes reveal{from{opacity:0;scale:.6;rotate:-5deg;translate:0 60px}}
+}
