@@ -8,7 +8,7 @@ const stationery=[
 ]
 function personalLetter(i){
  const [ink,tint,name,alias,mark]=stationery[i],f=F[i],bg='card-'+(i+1)+'.jpg'
- const back=opened.size===count?'Về mở thư chung':'Chọn bao khác'
+
  scene('letter',`<article class="postcard pc${i}" style="--ink:${ink};--tint:${tint}">
  <div class="painting"><img src="${bg}" alt="${letters[i][4]}">
  <div class="dedication"><div class="dateline">Gửi</div><h2 tabindex="-1">${name}</h2>${alias?'<div class="petname">'+alias+'</div>':''}</div></div>
@@ -19,8 +19,13 @@ function personalLetter(i){
  <p class="autograph">${f.g}</p>
  <div class="extras"><button onclick="surprise()">${f.btn}</button><button class="primary" onclick="gift()"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M4 6l8 5 8-5"/><circle cx="12" cy="14" r="2"/></svg>Nhận lì xì</button></div>
  <div id="result" aria-live="polite"></div>
- <footer><button onclick="deck()">${back}</button><span>✦</span><button onclick="scrollTo(0,0)">Đọc lại</button></footer>
+ <div class="extras shared-letter"><button class="primary" onclick="letter(count)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>Gửi tất cả mọi người</button></div>
+ <footer><button onclick="deck()">Chọn bao khác</button><span>✦</span><button onclick="scrollTo(0,0)">Đọc lại</button></footer>
  </div></article>`,'linear-gradient(#09072066,#080717ef),url('+bg+') center/cover')
- fx=f.fx;note(523);boom(W*.2,H*.25,'ring');boom(W*.8,H*.25,'heart')
+ fx=f.fx
+ const audible=f.id!=='hon'
+ if(audible)note(523)
+ boom(W*.2,H*.25,'ring',audible)
+ boom(W*.8,H*.25,'heart',audible)
  $('.postcard h2').focus({preventScroll:true})
 }

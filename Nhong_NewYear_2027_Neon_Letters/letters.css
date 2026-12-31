@@ -46,3 +46,6 @@ body[data-scene=letter] main:has(.postcard){padding:70px 10px 25px}
 .pc3 .painting{aspect-ratio:16/9}
 .pc5 #result .blocks{font:18px/1.12 Montserrat;letter-spacing:0;display:block}
 .pc5 #result b{margin-top:12px}
+
+.sheet .shared-letter{padding:0 0 10px;border:0}
+.sheet .shared-letter button{width:min(100%,410px);font-weight:700}
